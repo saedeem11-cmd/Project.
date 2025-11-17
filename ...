@@ -1,0 +1,183 @@
+<!doctype html>
+
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>أفكار مشاريع التخرج - للثانوية</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#7c3aed;--muted:#94a3b8;--glass:rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}
+    body{font-family:Tahoma, Arial, sans-serif;background:linear-gradient(180deg,#071022, #0b1220);color:#e6eef8;margin:0;min-height:100vh;padding:28px}
+    .wrap{max-width:980px;margin:0 auto}
+    header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:22px;box-shadow:0 6px 18px rgba(0,0,0,0.5)}
+    h1{font-size:20px;margin:0}
+    p.lead{margin:0;color:var(--muted);font-size:13px}.controls{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}
+input.search{flex:1;min-width:180px;padding:10px 12px;border-radius:10px;border:1px solid var(--glass);background:transparent;color:inherit}
+select,button{padding:10px 12px;border-radius:10px;border:1px solid var(--glass);background:transparent;color:inherit}
+button.primary{background:linear-gradient(90deg,var(--accent),#06b6d4);border:none;color:white;cursor:pointer}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+.tag{display:inline-block;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03);font-size:12px;color:var(--muted);margin-bottom:8px}
+h3{margin:6px 0 8px;font-size:16px}
+p.desc{font-size:13px;color:var(--muted);margin:0 0 10px}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+
+.empty{padding:28px;border-radius:10px;background:rgba(255,255,255,0.02);text-align:center;color:var(--muted)}
+
+footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+
+/* modal simple */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);visibility:hidden;opacity:0;transition:all .18s}
+.modal.open{visibility:visible;opacity:1}
+.modal-box{background:var(--card);padding:18px;border-radius:12px;width:100%;max-width:520px;border:1px solid rgba(255,255,255,0.03)}
+label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+input[type="text"],textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit;margin-bottom:10px}
+textarea{min-height:100px;resize:vertical}
+
+.row{display:flex;gap:8px}
+.small{font-size:12px;color:var(--muted)}
+
+@media (max-width:520px){header{flex-direction:column;align-items:flex-start}.controls{flex-direction:column}}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">أف</div>
+      <div>
+        <h1>أفكار مشاريع التخرج — للمرحلة الثانوية</h1>
+        <p class="lead">مجموعة أفكار جاهزة، قابلة للتعديل، وحفظ محلي على جهازك. جرّبي و شاركي الرابط مع اللي تحبين.</p>
+      </div>
+    </header><div class="controls">
+  <input id="q" class="search" placeholder="ابحث عن فكرة... (مثلاً: بيئة، تطبيق، واجهة)" />
+  <select id="filter">
+    <option value="all">كل الفئات</option>
+    <option value="web">ويب / تطبيقات</option>
+    <option value="iot">هاردوير / IoT</option>
+    <option value="science">علمي / تجريبي</option>
+    <option value="design">تصميم / معماري</option>
+  </select>
+  <button id="addBtn" class="primary">+ اقترحي فكرة</button>
+</div>
+
+<div id="list" class="grid"></div>
+<div id="empty" class="empty" style="display:none">ما في أفكار تطابق بحثك — جرّبي كلمة ثانية أو أضيفي فكرة جديدة ✨</div>
+
+<footer>هذا الموقع يعمل بدون إنترنت بعد حفظه محلياً — كل التعديلات تُخزن في متصفحك (localStorage).</footer>
+
+  </div>  <!-- modal -->  <div id="modal" class="modal">
+    <div class="modal-box">
+      <h3>أضف/عدّل فكرة مشروع</h3>
+      <label>عنوان الفكرة</label>
+      <input id="title" type="text" placeholder="مثال: تطبيق إدارة المكتبة المدرسية" />
+      <label>وصف مختصر</label>
+      <textarea id="desc" placeholder="اشرح الفكرة بسرعة ولماذا مفيدة."></textarea>
+      <label>الفئة</label>
+      <select id="cat">
+        <option value="web">ويب / تطبيقات</option>
+        <option value="iot">هاردوير / IoT</option>
+        <option value="science">علمي / تجريبي</option>
+        <option value="design">تصميم / معماري</option>
+      </select>
+      <div class="row" style="margin-top:8px;justify-content:flex-end">
+        <button id="cancel">إلغاء</button>
+        <button id="save" class="primary">حفظ الفكرة</button>
+      </div>
+      <p class="small">تنبيه: الأفكار تُحفظ فقط على متصفح جهازك — إذا فتحتي الرابط من جهاز ثاني ما راح تشوفي إضافاتك إلا إذا رفعتِ الملفات أو استخدمتِ استضافة.</p>
+    </div>
+  </div>  <script>
+    // sample ideas
+    const SAMPLE = [
+      {id:1,title:'تطبيق إدارة المكتبة المدرسية',desc:'نظام يسجل الإعارات والكتب المتاحة ويعطي تذكير بالاستعارة ويعرض توصيات.',cat:'web'},
+      {id:2,title:'نظام مراقبة رطوبة التربة بـ Arduino',desc:'جهاز يقيس رطوبة التربة ويرسل إشعار للمزارع أو عبر تطبيق عند الحاجة للري.',cat:'iot'},
+      {id:3,title:'تصميم فناء مدرسي صديق للبيئة',desc:'مشروع تصميم معماري يحوّل مساحة المدرسية إلى حديقة تعتمد على مياه معاد تدويرها.',cat:'design'},
+      {id:4,title:'تجربة تحديد جودة المياه',desc:'تحليل بسيط لمحتوى المياه من حيث المعادن وتأثيرها على الصحة باستخدام شرائح اختبار.',cat:'science'}
+    ];
+
+    // helpers
+    const $ = id=>document.getElementById(id);
+    const listEl = $('list');
+    const emptyEl = $('empty');
+    const modal = $('modal');
+
+    function loadIdeas(){
+      try{
+        const raw = localStorage.getItem('ideas_v1');
+        if(!raw) return SAMPLE.slice();
+        return JSON.parse(raw);
+      }catch(e){return SAMPLE.slice();}
+    }
+    function saveIdeas(arr){localStorage.setItem('ideas_v1',JSON.stringify(arr));}
+
+    let ideas = loadIdeas();
+
+    function render(){
+      const q = $('q').value.trim().toLowerCase();
+      const f = $('filter').value;
+      const filtered = ideas.filter(it=>{
+        const matchQ = !q || (it.title+it.desc).toLowerCase().includes(q);
+        const matchF = f==='all' || it.cat===f;
+        return matchQ && matchF;
+      });
+      listEl.innerHTML='';
+      if(filtered.length===0){emptyEl.style.display='block';return} else {emptyEl.style.display='none'}
+      for(const it of filtered){
+        const card = document.createElement('div');card.className='card';
+        card.innerHTML = `
+          <div class="tag">${labelFromCat(it.cat)}</div>
+          <h3>${escapeHtml(it.title)}</h3>
+          <p class="desc">${escapeHtml(it.desc)}</p>
+          <div class="meta">
+            <span>فكرة رقم ${it.id}</span>
+            <span><a href="#" data-id="${it.id}" class="edit">تعديل</a> · <a href="#" data-id="${it.id}" class="del">حذف</a></span>
+          </div>`;
+        listEl.appendChild(card);
+      }
+      // attach edit/delete
+      Array.from(document.querySelectorAll('.edit')).forEach(a=>a.onclick = e=>{
+        e.preventDefault();openModalForId(+a.dataset.id);
+      });
+      Array.from(document.querySelectorAll('.del')).forEach(a=>a.onclick = e=>{
+        e.preventDefault(); if(confirm('تبينين تحذفين هالفكرة؟')){ideas=ideas.filter(x=>x.id!==+a.dataset.id); saveIdeas(ideas); render();}
+      });
+    }
+
+    function labelFromCat(c){if(c==='web')return 'ويب / تطبيق'; if(c==='iot')return 'هاردوير / IoT'; if(c==='science')return 'علمي'; return 'تصميم'}
+    function escapeHtml(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+
+    // modal logic
+    let editingId = null;
+    $('addBtn').onclick = ()=>openModal();
+    $('cancel').onclick = closeModal;
+    $('q').oninput = render; $('filter').onchange = render;
+
+    function openModal(){editingId = null; $('title').value=''; $('desc').value=''; $('cat').value='web'; modal.classList.add('open');}
+    function closeModal(){modal.classList.remove('open');}
+
+    function openModalForId(id){const it = ideas.find(x=>x.id===id); if(!it) return; editingId = id; $('title').value = it.title; $('desc').value = it.desc; $('cat').value = it.cat; modal.classList.add('open');}
+
+    $('save').onclick = ()=>{
+      const t = $('title').value.trim(); const d = $('desc').value.trim(); const c = $('cat').value;
+      if(!t){alert('عطينا عنوان بسيط للفكرة'); return}
+      if(editingId){ // update
+        ideas = ideas.map(x=> x.id===editingId ? {...x,title:t,desc:d,cat:c} : x);
+      }else{
+        const id = ideas.length? Math.max(...ideas.map(x=>x.id))+1 : 1;
+        ideas.unshift({id,title:t,desc:d,cat:c});
+      }
+      saveIdeas(ideas); render(); closeModal();
+    }
+
+    // initial render
+    render();
+
+    // quick tip: allow open modal with keyboard 'n'
+    window.addEventListener('keydown',e=>{if(e.key==='n'&& !modal.classList.contains('open')){openModal()}})
+
+    // make page usable as a "local site" when hosted: if opened as file:// some browsers block modules; this is plain js so it's fine.
+  </script></body>
+</html>
